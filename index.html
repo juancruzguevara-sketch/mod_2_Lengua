@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lengua · Módulo 2 · Quiz · Ingreso Escuelas UNCUYO 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#2433a0;--navy-deep:#1a2575;--gold:#f5b50a;--cyan:#28c4c8;--ink:#15161c;--paper:#fdfbf4;--card:#fff;--line:#15161c;--ok:#1f9d57;--bad:#e0413c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Hanken Grotesk',sans-serif;background:var(--navy);background-image:radial-gradient(circle at 12% 18%, rgba(40,196,200,.20), transparent 38%),radial-gradient(circle at 88% 8%, rgba(245,181,10,.18), transparent 32%);color:var(--ink);min-height:100vh;padding:24px 16px 60px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:680px}
+  .brandbar{display:flex;align-items:center;gap:10px;justify-content:center;color:#fff;font-weight:600;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin-bottom:18px;opacity:.9;text-align:center}
+  .brandbar .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+  .panel{background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:30px 26px}
+  h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,6.5vw,40px);line-height:1.03;letter-spacing:-.02em;color:var(--navy)}
+  h1 .x{color:var(--cyan)}
+  .lead{margin-top:12px;font-size:15.5px;color:#3a3c46;line-height:1.5}
+  .calm{margin-top:10px;font-size:14px;color:var(--navy);font-weight:600}
+  .tag{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;font-size:13px;margin-bottom:6px}
+  .optline{margin-top:22px}
+  .optline .lbl{font-family:'Bricolage Grotesque';font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#6a6c76;margin-bottom:8px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{font-family:'Hanken Grotesk';font-weight:600;font-size:14px;background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:.1s;color:var(--ink)}
+  .seg button.on{background:var(--cyan);color:#06363a}
+  .seg button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .startbtn{margin-top:22px;width:100%;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;background:var(--gold);border:3px solid var(--ink);border-radius:16px;padding:15px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.1s;color:var(--ink)}
+  .startbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .rec{margin-top:14px;font-size:13px;font-weight:700;color:var(--navy);text-align:center}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+  .chip{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:var(--navy);color:#fff;padding:4px 11px;border-radius:999px}
+  .stats{display:flex;gap:10px;align-items:center}
+  .stat{font-weight:700;font-size:14px;color:var(--navy)}
+  .timer{font-weight:600;font-size:13px;color:#7a7c86;background:#efedf6;padding:3px 10px;border-radius:999px}
+  .progress{height:12px;background:#eceaf6;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:14px 0 6px}
+  .bar{height:100%;background:var(--gold);width:0;transition:width .35s ease}
+  .counter{font-size:13px;color:#6a6c76;font-weight:600;margin-bottom:18px}
+  .qtype{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+  .qtext{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(19px,4.3vw,24px);line-height:1.25;color:var(--ink)}
+  .opts{margin-top:20px;display:flex;flex-direction:column;gap:11px}
+  .opts.vf{flex-direction:row}
+  .opt{font-family:'Hanken Grotesk';font-weight:600;font-size:16px;text-align:left;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.1s;box-shadow:3px 3px 0 var(--ink);color:var(--ink);flex:1;display:flex;align-items:center;gap:10px}
+  .opt .lt{font-family:'Bricolage Grotesque';font-weight:800;color:var(--navy);min-width:18px}
+  .opt:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:#dcf6e6;border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}.opt.correct .lt{color:var(--ok)}
+  .opt.wrong{background:#fde2e1;border-color:var(--bad);box-shadow:3px 3px 0 var(--bad)}.opt.wrong .lt{color:var(--bad)}
+  .opt.dim{opacity:.5}
+  .opts.vf .opt{justify-content:center;font-family:'Bricolage Grotesque';font-weight:800;font-size:19px}
+  .hint{margin-top:10px;font-size:12.5px;color:#9092a0;font-style:italic}
+  .feedback{margin-top:18px;border:2.5px solid var(--ink);border-radius:14px;padding:14px 16px;display:none;animation:pop .2s ease}
+  .feedback.show{display:block}
+  .feedback.good{background:#eafaf0;border-color:var(--ok)}.feedback.no{background:#fdeeed;border-color:var(--bad)}
+  .feedback .verdict{font-family:'Bricolage Grotesque';font-weight:800;font-size:16px;margin-bottom:4px}
+  .feedback.good .verdict{color:var(--ok)}.feedback.no .verdict{color:var(--bad)}
+  .feedback .why{font-size:14.5px;color:#3a3c46;line-height:1.45}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .next{margin-top:20px;width:100%;font-family:'Bricolage Grotesque';font-weight:800;font-size:18px;background:var(--gold);border:3px solid var(--ink);border-radius:16px;padding:15px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.1s;color:var(--ink);display:none}
+  .next.show{display:block}
+  .next:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .quit{margin-top:12px;width:100%;background:none;border:none;color:#9a9ca6;font-weight:600;font-size:13px;cursor:pointer}
+  .quit:hover{color:var(--bad)}
+  .result{text-align:center}
+  .medal{font-size:54px;margin-bottom:6px}
+  .bigscore{font-family:'Bricolage Grotesque';font-weight:800;font-size:64px;line-height:1;color:var(--navy);margin:4px 0}
+  .bigscore span{color:var(--cyan)}
+  .metaline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0 4px}
+  .metaline .m{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+  .record{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;margin-top:6px}
+  .rmsg{font-size:17px;color:#3a3c46;margin:14px auto 8px;max-width:92%;line-height:1.45}
+  .timenote{text-align:left;background:#e8f8f9;border:2.5px solid var(--cyan);border-radius:16px;padding:16px 18px;margin:18px 0 22px}
+  .timenote .tt{font-family:'Bricolage Grotesque';font-weight:800;font-size:16px;color:#0c6e72;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+  .timenote p{font-size:14.5px;color:#234a4c;line-height:1.5}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  .actions button{font-family:'Bricolage Grotesque';font-weight:700;font-size:16px;border:3px solid var(--ink);border-radius:14px;padding:13px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.1s}
+  .actions .primary{background:var(--gold);color:var(--ink)}.actions .ghost{background:#fff;color:var(--ink)}
+  .actions button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .foot{text-align:center;color:#fff;opacity:.8;font-size:12px;margin-top:22px;line-height:1.5}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar"><span class="dot"></span> Ingreso Escuelas UNCUYO 2027 · Lengua · Módulo 2 <span class="dot"></span></div>
+
+  <section id="start" class="panel">
+    <span class="tag">Quiz · Módulo 2</span>
+    <h1>Opción <span class="x">múltiple</span></h1>
+    <p class="lead">Cotexto · sinonimia · antonimia · verbo · persona y número · pronombres · acentuación · tilde diacrítica. Elegí <strong>una opción</strong> en cada pregunta: te marca si está bien o mal y te explica por qué.</p>
+    <p class="calm">Tomate tu tiempo: lo importante es entender, no la velocidad. 📚</p>
+    <div class="optline">
+      <div class="lbl">Nivel</div>
+      <div class="seg" id="segLevel">
+        <button data-level="inter" class="on">Todas las preguntas</button>
+        <button data-level="avz">Solo las difíciles</button>
+      </div>
+    </div>
+    <button class="startbtn" id="startBtn">Comenzar</button>
+    <div class="rec" id="recTxt"></div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="topbar"><span class="chip" id="modChip">Módulo 2</span><div class="stats"><span class="timer" id="timer">00:00</span><span class="stat" id="score">0 ✓</span></div></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="counter" id="counter"></div>
+    <div class="qtype" id="qtype"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="hint" id="hint">Leé con calma y, cuando estés seguro/a, elegí tu respuesta.</div>
+    <div class="feedback" id="feedback"><div class="verdict" id="verdict"></div><div class="why" id="why"></div></div>
+    <button class="next" id="next">Siguiente →</button>
+    <button class="quit" id="quit">Terminar y volver al inicio</button>
+  </section>
+
+  <section id="result" class="panel result hidden">
+    <div class="medal" id="medal">🎉</div>
+    <div class="bigscore"><span id="rscore">0</span> / <span id="rtotal">0</span></div>
+    <div class="metaline"><span class="m" id="rpct">0%</span><span class="m" id="rtime">⏱ 00:00</span></div>
+    <div id="recordWrap"><span class="record" id="recordTxt"></span></div>
+    <p class="rmsg" id="rmsg"></p>
+    <div class="timenote"><div class="tt">⏳ El tiempo no cuenta acá</div><p>No es una carrera de velocidad: lo que vale es <b>entender</b> cada consigna y aprender de lo que falla. Releé la teoría de los temas que te costaron y volvé a intentarlo.</p></div>
+    <div class="actions"><button class="primary" id="retry">Reintentar</button><button class="ghost" id="back">Volver al inicio</button></div>
+  </section>
+
+  <div class="foot">Quiz de práctica · Lengua · Módulo 2 · Ingreso Escuelas UNCUYO 2027.<br>Lo importante es comprender, no la velocidad.</div>
+</div>
+
+<script>
+const QUESTIONS = [{"t": "mc", "q": "El cotexto es:", "o": ["la situación externa al texto", "las palabras y oraciones que rodean una expresión dentro del texto", "un sinónimo del título"], "a": 1, "e": "El cotexto permite inferir el significado de una palabra por lo que la rodea."}, {"t": "mc", "hard": true, "q": "En “El relato es ameno y se lee de un tirón”, el cotexto indica que “ameno” significa:", "o": ["aburrido", "entretenido, agradable", "extenso"], "a": 1, "e": "“se lee de un tirón” orienta el sentido."}, {"t": "mc", "q": "Los sinónimos son palabras de significado:", "o": ["opuesto", "igual o semejante", "sin relación"], "a": 1, "e": "Sinonimia = significados iguales o cercanos."}, {"t": "vf", "hard": true, "q": "Dos sinónimos siempre se pueden intercambiar sin cambiar nada.", "a": false, "e": "La elección depende del cotexto, el registro y los matices."}, {"t": "mc", "hard": true, "q": "“comprar / vender” es un par de antónimos:", "o": ["graduales", "complementarios", "recíprocos"], "a": 2, "e": "Recíprocos: la acción de uno implica la del otro."}, {"t": "mc", "hard": true, "q": "“vivo / muerto” son antónimos:", "o": ["graduales", "complementarios", "recíprocos"], "a": 1, "e": "Complementarios: no hay término medio."}, {"t": "mc", "q": "El par “frío / caliente” es un caso de antónimos:", "o": ["graduales", "complementarios", "recíprocos"], "a": 0, "e": "Admiten grados intermedios (tibio, fresco): graduales."}, {"t": "mc", "q": "El verbo es el núcleo del:", "o": ["sujeto", "predicado", "objeto directo"], "a": 1, "e": "El verbo organiza el predicado."}, {"t": "mc", "q": "El verbo se conjuga según:", "o": ["género y número", "persona, número, tiempo y modo", "caso y género"], "a": 1, "e": "Esas cuatro categorías definen la conjugación."}, {"t": "mc", "hard": true, "q": "“publicó” está en:", "o": ["presente", "pretérito perfecto simple", "futuro"], "a": 1, "e": "Acción puntual y terminada del pasado."}, {"t": "mc", "hard": true, "q": "“escribimos” corresponde a:", "o": ["1ª persona del plural", "2ª persona del singular", "3ª persona del plural"], "a": 0, "e": "Corresponde a “nosotros”."}, {"t": "vf", "q": "La forma verbal debe concordar con el sujeto en persona y número.", "a": true, "e": "Por eso decimos “ellos escriben” y no “ellos escribe”."}, {"t": "mc", "q": "En “ella lo leyó”, “lo” es un pronombre que funciona como:", "o": ["sujeto", "complemento (objeto directo)", "verbo"], "a": 1, "e": "Sustituye al objeto y funciona como complemento."}, {"t": "mc", "hard": true, "q": "¿Cuál de estas palabras es un pronombre personal?", "o": ["su", "nosotros", "aquella"], "a": 1, "e": "“su” es posesivo y “aquella”, demostrativo."}, {"t": "mc", "q": "“árbol” es una palabra:", "o": ["aguda", "grave", "esdrújula"], "a": 1, "e": "Tónica en la penúltima sílaba: grave (lleva tilde por terminar en consonante distinta de n/s)."}, {"t": "mc", "hard": true, "q": "Todas las palabras esdrújulas:", "o": ["nunca llevan tilde", "llevan tilde siempre", "solo a veces"], "a": 1, "e": "Las esdrújulas se tildan en todos los casos."}, {"t": "mc", "hard": true, "q": "Una palabra aguda lleva tilde cuando termina en:", "o": ["cualquier consonante", "vocal, n o s", "solo vocal"], "a": 1, "e": "Agudas con tilde si terminan en vocal, n o s (canción, café, además)."}, {"t": "mc", "q": "En “Quiero que me lo dé”, “dé” lleva tilde porque es:", "o": ["una preposición", "una forma del verbo dar", "un artículo"], "a": 1, "e": "Tilde diacrítica: “dé” (verbo) frente a “de” (preposición)."}, {"t": "mc", "hard": true, "q": "En “Tú tenés tu mochila”: “tú” (pronombre) lleva tilde y “tu” (posesivo):", "o": ["también lleva tilde", "no lleva tilde", "es incorrecto"], "a": 1, "e": "“tú” pronombre con tilde; “tu” posesivo sin tilde."}, {"t": "mc", "hard": true, "q": "En “Sé que él vino”, llevan tilde:", "o": ["“se” y “el”", "“sé” (verbo) y “él” (pronombre)", "ninguna de las dos"], "a": 1, "e": "Diacrítica: verbo saber y pronombre personal."}, {"t": "mc", "q": "“aún” lleva tilde cuando equivale a:", "o": ["incluso", "todavía", "aunque"], "a": 1, "e": "“aún” = todavía (con tilde); “aun” = incluso (sin tilde)."}, {"t": "mc", "q": "Para narrar una biografía, los hechos reales deben:", "o": ["inventarse", "seleccionarse, ordenarse y conectarse", "escribirse en cualquier orden"], "a": 1, "e": "Se construye una historia comprensible con hechos verificables."}, {"t": "vf", "hard": true, "q": "En una narración biográfica se pueden agregar hechos inventados para que sea más interesante.", "a": false, "e": "La biografía trabaja con hechos reales; lo inventado correspondería a la ficción."}];
+const $ = id => document.getElementById(id);
+let pool=[], idx=0, score=0, answered=false, curLevel='inter';
+let timerId=null, seconds=0;
+const BEST_KEY='uncuyo_lengua_quiz_m2_v1';
+function loadBest(){ try{ const r=localStorage.getItem(BEST_KEY); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
+function saveBest(){ try{ localStorage.setItem(BEST_KEY, JSON.stringify(best)); }catch(e){} }
+let best = loadBest();
+
+$('segLevel').addEventListener('click',e=>{ if(e.target.dataset.level){ [...$('segLevel').children].forEach(b=>b.classList.remove('on')); e.target.classList.add('on'); curLevel=e.target.dataset.level; refreshRec(); }});
+$('startBtn').addEventListener('click',start);
+$('next').addEventListener('click',nextQ);
+$('quit').addEventListener('click',()=>{stopTimer();toStart();});
+$('retry').addEventListener('click',start);
+$('back').addEventListener('click',toStart);
+
+function start(){
+  let arr = QUESTIONS.slice();
+  if(curLevel==='avz') arr=arr.filter(q=>q.hard);
+  shuffle(arr);
+  if(!arr.length) arr=QUESTIONS.slice();
+  pool=arr; idx=0; score=0; answered=false; seconds=0;
+  $('start').classList.add('hidden'); $('result').classList.add('hidden'); $('quiz').classList.remove('hidden');
+  startTimer(); render();
+}
+function toStart(){ $('quiz').classList.add('hidden'); $('result').classList.add('hidden'); $('start').classList.remove('hidden'); refreshRec(); }
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}
+function startTimer(){ stopTimer(); $('timer').textContent='00:00'; timerId=setInterval(()=>{seconds++;$('timer').textContent=fmt(seconds);},1000); }
+function stopTimer(){ if(timerId){clearInterval(timerId);timerId=null;} }
+function fmt(s){ const m=Math.floor(s/60), x=s%60; return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'); }
+
+function render(){
+  answered=false; const q=pool[idx];
+  $('score').textContent=score+' ✓';
+  $('counter').textContent='Pregunta '+(idx+1);
+  $('bar').style.width=((idx)/pool.length*100)+'%';
+  $('qtype').textContent = q.t==='vf'?'Verdadero o falso':'Opción múltiple';
+  $('qtext').textContent=q.q;
+  $('feedback').className='feedback'; $('hint').style.display='block';
+  $('next').classList.remove('show');
+  $('next').textContent=(idx===pool.length-1)?'Ver resultado →':'Siguiente →';
+  const opts=$('opts'); opts.innerHTML=''; opts.className='opts'+(q.t==='vf'?' vf':'');
+  const labels=['A','B','C','D','E'];
+  if(q.t==='vf'){ [['Verdadero',true],['Falso',false]].forEach((p,k)=>opts.appendChild(mk(p[0],'',()=>answer(p[1]===q.a,k,q)))); }
+  else { q.o.forEach((text,k)=>opts.appendChild(mk(text,labels[k],()=>answer(k===q.a,k,q)))); }
+}
+function mk(text,letter,cb){ const b=document.createElement('button'); b.className='opt'; b.innerHTML=(letter?('<span class="lt">'+letter+'</span>'):'')+'<span>'+text+'</span>'; b.addEventListener('click',cb); return b; }
+function answer(correct,chosen,q){
+  if(answered)return; answered=true; $('hint').style.display='none';
+  const els=[...$('opts').children]; const ci=q.t==='vf'?(q.a?0:1):q.a;
+  els.forEach((el,k)=>{ el.disabled=true; if(k===ci)el.classList.add('correct'); else if(k===chosen)el.classList.add('wrong'); else el.classList.add('dim'); });
+  const fb=$('feedback');
+  if(correct){score++;fb.className='feedback show good';$('verdict').textContent='¡Correcto! ✓';}
+  else{fb.className='feedback show no';$('verdict').textContent='Incorrecto ✗';}
+  $('why').textContent=q.e; $('score').textContent=score+' ✓';
+  $('bar').style.width=((idx+1)/pool.length*100)+'%'; $('next').classList.add('show');
+}
+function nextQ(){ if(idx<pool.length-1){idx++;render();} else showResult(); }
+function showResult(){
+  stopTimer(); $('quiz').classList.add('hidden'); $('result').classList.remove('hidden');
+  $('rscore').textContent=score; $('rtotal').textContent=pool.length;
+  const pct=Math.round(score/pool.length*100);
+  $('rpct').textContent=pct+'% de aciertos'; $('rtime').textContent='⏱ '+fmt(seconds);
+  let isRecord=false;
+  if(!best[curLevel] || pct>best[curLevel].pct){ best[curLevel]={pct}; isRecord=true; }
+  saveBest();
+  $('recordTxt').textContent = isRecord ? '🏅 ¡Mejoraste tu marca!' : ('Tu mejor marca: '+best[curLevel].pct+'%');
+  let medal,msg;
+  if(pct===100){medal='🏆';msg='¡Perfecto! Dominás los temas de este módulo.';}
+  else if(pct>=80){medal='🎉';msg='¡Muy bien! Repasá con calma las que fallaste.';}
+  else if(pct>=60){medal='👍';msg='Buen trabajo. Volvé a la teoría de lo que te costó y reintentá.';}
+  else{medal='📚';msg='Hay temas para reforzar. Releé el material y volvé a intentarlo: lo importante es entender.';}
+  $('medal').textContent=medal; $('rmsg').textContent=msg;
+}
+function refreshRec(){
+  const b=best[curLevel];
+  $('recTxt').textContent = b ? ('🏅 Tu mejor marca en este nivel: '+b.pct+'%') : '';
+}
+refreshRec();
+</script>
+</body>
+</html>
